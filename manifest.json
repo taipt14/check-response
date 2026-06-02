@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "API Response Checker",
+  "version": "1.0.0",
+  "description": "Kiểm tra việc đổi tên field response API sau khi hệ thống nâng cấp",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "API Response Checker"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["config/mapping.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

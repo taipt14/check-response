@@ -1,0 +1,27 @@
+# Maven build output
+/target/
+*/target/**
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Allure results & reports
+allure-results/
+allure-report/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# node_modules
+node_modules/
+
+# dist
+dist/

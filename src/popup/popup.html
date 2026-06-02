@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Response Checker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header>
+        <h1>API Response Checker</h1>
+      </header>
+
+      <!-- Thống kê tổng quan -->
+      <section class="stats">
+        <div class="stat-card total">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Tổng</span>
+        </div>
+        <div class="stat-card pass">
+          <span class="stat-value" id="stat-pass">0</span>
+          <span class="stat-label">PASS</span>
+        </div>
+        <div class="stat-card fail">
+          <span class="stat-value" id="stat-fail">0</span>
+          <span class="stat-label">FAIL</span>
+        </div>
+      </section>
+
+      <!-- Top API bị FAIL -->
+      <section class="top-fail">
+        <h2>Top API bị FAIL nhiều nhất</h2>
+        <ul id="top-fail-list"></ul>
+      </section>
+
+      <!-- Bộ lọc -->
+      <section class="filters">
+        <input type="text" id="filter-url" placeholder="Lọc theo URL..." />
+        <div class="filter-buttons">
+          <button class="btn-filter active" data-filter="ALL">Tất cả</button>
+          <button class="btn-filter" data-filter="PASS">PASS</button>
+          <button class="btn-filter" data-filter="FAIL">FAIL</button>
+        </div>
+      </section>
+
+      <!-- Danh sách log -->
+      <section class="log-list">
+        <div id="log-container"></div>
+      </section>
+
+      <!-- Actions -->
+      <footer class="actions">
+        <button id="btn-export" class="btn-primary">Export CSV</button>
+        <button id="btn-clear" class="btn-danger">Xóa Log</button>
+        <button id="btn-reload" class="btn-secondary">Tải lại Mapping</button>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

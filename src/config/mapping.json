@@ -1,0 +1,45 @@
+{
+  "/rest/issueNav/1/issueTable": {
+    "description": "Tra cứu công dân",
+    "mappings": [
+      {
+        "oldPath": "jiraHasIssues",
+        "newPath": "citizenName"
+      },
+      {
+        "oldPath": "$.data.phone",
+        "newPath": "$.data.mobile"
+      },
+      {
+        "oldPath": "$.data.address",
+        "newPath": "$.data.permanentAddress"
+      }
+    ]
+  },
+  "/api/v2/user/profile": {
+    "description": "Thông tin hồ sơ người dùng",
+    "mappings": [
+      {
+        "oldPath": "userName",
+        "newPath": "displayName"
+      },
+      {
+        "oldPath": "$.profile.dob",
+        "newPath": "$.profile.dateOfBirth"
+      }
+    ]
+  },
+  "/api/v1/orders/list": {
+    "description": "Danh sách đơn hàng",
+    "mappings": [
+      {
+        "oldPath": "$.data[*].orderNo",
+        "newPath": "$.data[*].orderCode"
+      },
+      {
+        "oldPath": "$.data[*].totalAmt",
+        "newPath": "$.data[*].totalAmount"
+      }
+    ]
+  }
+}
